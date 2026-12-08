@@ -26,6 +26,7 @@ jobs:
       contents: read
     env:
       AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
     steps:
       - name: Check Out the Code
         uses: actions/checkout@v7
