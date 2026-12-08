@@ -58,7 +58,17 @@ jobs:
         run: |
           az acr login --name "${REGISTRY%%.*}"
           docker push "$REGISTRY/waypoint:$IMAGE_TAG"
-
+ 
+      - name: Verify Alert Email
+        run: |
+          if [ -z "$ALERT_EMAIL" ]; then
+            echo "ERROR: ALERT_EMAIL is empty"
+            exit 1
+          else
+            echo "ALERT_EMAIL is available"
+            echo "Character count: ${#ALERT_EMAIL}"
+          fi   
+                 
       - name: Deploy the Infrastructure and the App
         run: |
           az deployment group create \
