@@ -1,7 +1,7 @@
 using 'main.bicep'
 
 // Your name, once. Change 'name' to your own name. The names below are built from it.
-var name = 'name'
+var name = 'saramoazezgharebagh'
 
 param planName = 'asp-waypoint-${name}'
 param planSku = 'B1'
